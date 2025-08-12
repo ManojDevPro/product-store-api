@@ -1,0 +1,1215 @@
+{
+	"info": {
+		"_postman_id": "1f67d2cb-3de7-4ff7-a915-871659427258",
+		"name": "Product",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47086746",
+		"_collection_link": "https://descent-module-specialist-98969202-9582148.postman.co/workspace/StoreApi~ec749cec-a4bc-4fee-a5e0-2271c05d8161/collection/47086746-1f67d2cb-3de7-4ff7-a915-871659427258?action=share&source=collection_link&creator=47086746"
+	},
+	"item": [
+		{
+			"name": "GetSingleProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let singledata = pm.response.json();\r",
+							"\r",
+							"let singleschema = {\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code validation\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response is an object not an empty\",()=>{\r",
+							"    pm.expect(singledata).to.be.an('object').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Expected result validation\",()=>{\r",
+							"    pm.expect(singledata.id).to.be.eql(parseInt(pm.collectionVariables.get(\"id\")));\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Schema validation\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(singleschema);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products/{{id}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAllProducts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const alldata = pm.response.json();\r",
+							"\r",
+							"const allschema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is not empty\",()=>{\r",
+							"    pm.expect(alldata).to.be.a('array').not.be.an.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response length\",()=>{\r",
+							"    pm.expect(alldata.length).to.be.eql(20);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Expected schema validation\",()=>{\r",
+							"    alldata.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(allschema);\r",
+							"    })\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products",
+					"host": [
+						"{{baseUrl}}products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getLimitedProducts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const limitdata = pm.response.json();\r",
+							"\r",
+							"const limitschema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"\r",
+							"pm.test(\"status code validation\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response is an object not an empty\",()=>{\r",
+							"    pm.expect(limitdata).to.be.an('array').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Expected limit validation\",()=>{\r",
+							"    pm.expect(limitdata.length).to.be.eql(parseInt(pm.collectionVariables.get(\"limit\")));\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Expected schema validation\",()=>{\r",
+							"    limitdata.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(limitschema);\r",
+							"    })\r",
+							"})\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products?limit={{limit}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "{{limit}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getSortedProducts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const sortdata = pm.response.json();\r",
+							"\r",
+							"const sortschema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Expected schema validation\",()=>{\r",
+							"    sortdata.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(sortschema);\r",
+							"    })\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response is an object not an empty\",()=>{\r",
+							"    pm.expect(sortdata).to.be.an('array').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validating data's in the sorted order\",()=>{\r",
+							"    sorting = pm.collectionVariables.get(\"sort\");\r",
+							"    if(sorting == 'asc'){\r",
+							"        pm.expect(sortdata[0].id).to.be.eql(1);\r",
+							"    }\r",
+							"    else{\r",
+							"        pm.expect(sortdata[0].id).to.be.eql(20);\r",
+							"    }\r",
+							"})\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products?sort={{sort}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "{{sort}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get Limit and Sort",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const lsdata = pm.response.json();\r",
+							"\r",
+							"const lsschema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"\r",
+							"pm.test(\"status code validation\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response is an object not an empty\",()=>{\r",
+							"    pm.expect(lsdata).to.be.an('array').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"schema validation\",()=>{\r",
+							"    lsdata.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(lsschema);\r",
+							"    })\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validate the sorting order\",()=>{\r",
+							"    sorting = pm.collectionVariables.get(\"sort\");\r",
+							"    if(sorting == 'asc'){\r",
+							"        pm.expect(lsdata[0].id).to.be.eql(1);\r",
+							"    }\r",
+							"    else{\r",
+							"        pm.expect(lsdata[0].id).to.be.eql(parseInt(pm.collectionVariables.get(\"limit\")));\r",
+							"    }\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products?limit={{limit}}&sort={{sort}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "{{limit}}"
+						},
+						{
+							"key": "sort",
+							"value": "{{sort}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all categories",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const cdata = pm.response.json();\r",
+							"\r",
+							"const cschema = {\r",
+							"  \"type\": \"array\",\r",
+							"  \"items\": [\r",
+							"    {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    {\r",
+							"      \"type\": \"string\"\r",
+							"    }\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code is 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"expected schema achieved\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(cschema);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response non empty array\",()=>{\r",
+							"    pm.expect(cdata).to.be.a('array').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"length of the category\",()=>{\r",
+							"    pm.expect(cdata.length).to.be.eql(4);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products/categories",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get products by category",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const catdata = pm.response.json();\r",
+							"\r",
+							"const catschema ={\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code is 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"schema validation\",()=>{\r",
+							"    catdata.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(catschema);\r",
+							"    })\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response is non empty array\",()=>{\r",
+							"    pm.expect(catdata).to.be.a('array').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response contains products with correct category\",()=>{\r",
+							"    let category = pm.collectionVariables.get(\"category\");\r",
+							"    catdata.forEach(function(item){\r",
+							"        pm.expect(item.category).to.be.eql(category);\r",
+							"    })\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products/category/{{category}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"category",
+						"{{category}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const adddata = pm.response.json();\r",
+							"\r",
+							"const addschema = {\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code is 201\",()=>{\r",
+							"    pm.response.to.have.status(201);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"schema validation\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(addschema);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response body is non empty\",()=>{\r",
+							"    pm.expect(adddata).to.be.an('object').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validation the returned products\",()=>{\r",
+							"    pm.expect(adddata.id).to.be.eql(21);\r",
+							"    pm.expect(adddata.title).to.be.eql(pm.collectionVariables.get(\"title\"));\r",
+							"    pm.expect(adddata.category).to.be.eql(pm.collectionVariables.get(\"category\"));\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"price\": {{price}},\r\n    \"description\": \"{{description}}\",\r\n    \"category\": \"{{category}}\",\r\n    \"image\": \"{{image}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}products",
+					"host": [
+						"{{baseUrl}}products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update a product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const updata = pm.response.json();\r",
+							"\r",
+							"const upschema = {\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code is 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"schema validation\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(upschema);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response body is non empty\",()=>{\r",
+							"    pm.expect(updata).to.be.an('object').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validation the returned products\",()=>{\r",
+							"    pm.expect(updata.id).to.be.eql(parseInt(pm.collectionVariables.get(\"id\")));\r",
+							"    pm.expect(updata.title).to.be.eql(pm.collectionVariables.get(\"title\"));\r",
+							"    pm.expect(updata.category).to.be.eql(pm.collectionVariables.get(\"category\"));\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"price\": {{price}},\r\n    \"description\": \"{{description}}\",\r\n    \"category\": \"{{category}}\",\r\n    \"image\": \"{{image}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}products/{{id}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "partial update a product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const pdata = pm.response.json();\r",
+							"\r",
+							"const pschema = {\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code is 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"schema validation\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(pschema);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response body is non empty\",()=>{\r",
+							"    pm.expect(pdata).to.be.an('object').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validation the returned products\",()=>{\r",
+							"    pm.expect(pdata.id).to.be.eql(parseInt(pm.collectionVariables.get(\"id\")));\r",
+							"    pm.expect(pdata.title).to.be.eql(pm.collectionVariables.get(\"title\"));\r",
+							"    pm.expect(pdata.category).to.be.eql(pm.collectionVariables.get(\"category\"));\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"description\": \"{{description}}\",\r\n    \"category\": \"{{category}}\",\r\n    \"image\": \"{{image}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}products/{{id}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete a product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const ddata = pm.response.json();\r",
+							"\r",
+							"const dschema = {\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"title\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"price\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"description\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"category\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"image\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"rating\": {\r",
+							"      \"type\": \"object\",\r",
+							"      \"properties\": {\r",
+							"        \"rate\": {\r",
+							"          \"type\": \"number\"\r",
+							"        },\r",
+							"        \"count\": {\r",
+							"          \"type\": \"integer\"\r",
+							"        }\r",
+							"      },\r",
+							"      \"required\": [\r",
+							"        \"rate\",\r",
+							"        \"count\"\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"title\",\r",
+							"    \"price\",\r",
+							"    \"description\",\r",
+							"    \"category\",\r",
+							"    \"image\",\r",
+							"    \"rating\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"status code 200\",()=>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validation schema\",()=>{\r",
+							"    pm.response.to.have.jsonSchema(dschema);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"response is not empty\",()=>{\r",
+							"    pm.expect(ddata).to.be.an('object').and.not.be.empty;\r",
+							"})\r",
+							"\r",
+							"pm.test(\"validation the returned data\",()=>{\r",
+							"    pm.expect(ddata.id).to.be.eql(parseInt(pm.collectionVariables.get(\"id\")));\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}products/{{id}}",
+					"host": [
+						"{{baseUrl}}products"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"pm.collectionVariables.set(\"id\",pm.iterationData.get(\"id\"));\r",
+					"pm.collectionVariables.set(\"title\",pm.iterationData.get(\"title\"));\r",
+					"pm.collectionVariables.set(\"price\",pm.iterationData.get(\"price\"));\r",
+					"pm.collectionVariables.set(\"description\",pm.iterationData.get(\"description\"));\r",
+					"pm.collectionVariables.set(\"category\",pm.iterationData.get(\"category\"));\r",
+					"pm.collectionVariables.set(\"image\",pm.iterationData.get(\"image\"));\r",
+					"pm.collectionVariables.set(\"rate\",pm.iterationData.get(\"rate\"));\r",
+					"pm.collectionVariables.set(\"count\",pm.iterationData.get(\"count\"));"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "title",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "price",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "description",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "category",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "image",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "rate",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "count",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "limit",
+			"value": "3",
+			"type": "string"
+		},
+		{
+			"key": "sort",
+			"value": "desc",
+			"type": "string"
+		}
+	]
+}

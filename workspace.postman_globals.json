@@ -1,0 +1,27 @@
+{
+	"id": "d1cada7f-b028-47a6-8290-61b27e0273ac",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://fakestoreapi.com/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "username",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "passwor",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2025-08-11T15:14:23.952Z",
+	"_postman_exported_using": "Postman/11.57.5"
+}
